@@ -224,6 +224,11 @@ public final class Buffer {
 
             int codePoint = string.codePointAt(i);
             int charWidth = CharWidth.of(codePoint);
+            int nextIdx = i + Character.charCount(codePoint);
+
+            if (hasEmojiPresentationSelector(string, nextIdx) && charWidth < 2) {
+                charWidth = 2;
+            }
 
             if (charWidth == 0) {
                 // Zero-width character: append to preceding cell's symbol (grapheme clustering)
@@ -243,7 +248,6 @@ public final class Buffer {
 
             // Check for Regional Indicator pair (flag emoji)
             if (isRegionalIndicator(codePoint)) {
-                int nextIdx = i + Character.charCount(codePoint);
                 if (nextIdx < string.length()) {
                     int next = string.codePointAt(nextIdx);
                     if (isRegionalIndicator(next)) {
@@ -358,6 +362,10 @@ public final class Buffer {
      */
     private static boolean isRegionalIndicator(int codePoint) {
         return codePoint >= 0x1F1E6 && codePoint <= 0x1F1FF;
+    }
+
+    private static boolean hasEmojiPresentationSelector(String string, int index) {
+        return index < string.length() && string.codePointAt(index) == 0xFE0F;
     }
 
     /**

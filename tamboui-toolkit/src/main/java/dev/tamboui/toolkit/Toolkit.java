@@ -11,6 +11,7 @@ import java.util.function.Supplier;
 
 import dev.tamboui.layout.Constraint;
 import dev.tamboui.style.Color;
+import dev.tamboui.terminal.emulator.TerminalScreen;
 import dev.tamboui.text.Text;
 import dev.tamboui.toolkit.element.Element;
 import dev.tamboui.toolkit.element.StyledElement;
@@ -44,6 +45,8 @@ import dev.tamboui.toolkit.elements.SpinnerElement;
 import dev.tamboui.toolkit.elements.StackElement;
 import dev.tamboui.toolkit.elements.TableElement;
 import dev.tamboui.toolkit.elements.TabsElement;
+import dev.tamboui.toolkit.elements.TerminalPaneElement;
+import dev.tamboui.toolkit.elements.TerminalPaneState;
 import dev.tamboui.toolkit.elements.TextAreaElement;
 import dev.tamboui.toolkit.elements.TextElement;
 import dev.tamboui.toolkit.elements.TextInputElement;
@@ -222,6 +225,37 @@ public final class Toolkit {
      */
     public static RichTextAreaElement richTextArea() {
         return new RichTextAreaElement();
+    }
+
+    // ==================== Terminal Pane ====================
+
+    /**
+     * Creates a terminal pane with the given screen snapshot.
+     *
+     * @param screen the terminal screen to render
+     * @return a new terminal pane element
+     */
+    public static TerminalPaneElement terminalPane(TerminalScreen screen) {
+        return new TerminalPaneElement().screen(screen);
+    }
+
+    /**
+     * Creates a terminal pane with the given state.
+     *
+     * @param state the terminal pane state
+     * @return a new terminal pane element
+     */
+    public static TerminalPaneElement terminalPane(TerminalPaneState state) {
+        return new TerminalPaneElement(state);
+    }
+
+    /**
+     * Creates an empty terminal pane.
+     *
+     * @return a new terminal pane element
+     */
+    public static TerminalPaneElement terminalPane() {
+        return new TerminalPaneElement();
     }
 
     // ==================== Markup Text ====================

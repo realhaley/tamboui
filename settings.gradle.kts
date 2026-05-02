@@ -6,6 +6,8 @@ val modules = listOf(
     "tamboui-css",
     "tamboui-widgets",
     "tamboui-image",
+    "tamboui-terminal",
+    "tamboui-jline-terminal",
     "tamboui-jline3-backend",
     "tamboui-panama-backend",
     "tamboui-aesh-backend",

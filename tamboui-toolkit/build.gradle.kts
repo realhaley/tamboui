@@ -7,6 +7,7 @@ description = "Fluent DSL for building TUI applications with TamboUI"
 
 dependencies {
     api(projects.tambouiCore)
+    api(projects.tambouiTerminal)
     api(projects.tambouiWidgets)
     api(projects.tambouiTui)
     api(projects.tambouiCss)

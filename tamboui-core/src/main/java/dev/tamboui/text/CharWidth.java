@@ -227,6 +227,10 @@ public final class CharWidth {
             int charCount = Character.charCount(codePoint);
             int cpWidth = of(codePoint);
 
+            if (hasEmojiPresentationSelectorAfter(s, i + charCount) && cpWidth < 2) {
+                cpWidth = 2;
+            }
+
             // ZWJ: skip its width and the following codepoint's width contribution
             if (cpWidth == 0 && codePoint == 0x200D) {
                 i += charCount;
@@ -262,6 +266,10 @@ public final class CharWidth {
      */
     private static boolean isRegionalIndicator(int codePoint) {
         return codePoint >= 0x1F1E6 && codePoint <= 0x1F1FF;
+    }
+
+    private static boolean hasEmojiPresentationSelectorAfter(String s, int index) {
+        return index < s.length() && s.codePointAt(index) == 0xFE0F;
     }
 
     /**
