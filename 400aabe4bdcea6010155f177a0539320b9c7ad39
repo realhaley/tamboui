@@ -1,0 +1,44 @@
+AI continuation note for commit 400aabe4 (haley/emoji-demo-handoff)
+
+Purpose of this commit:
+- This is a handoff marker commit, not a source-change commit.
+- It records how to continue validating and working with the tamboui emoji demo.
+- The actual relevant source work was already present in prior commits on this branch, especially:
+  - c85abe2b Add terminal playground demo and local shell bridge scaffold
+  - 64ecd4a4 Add terminal pane scaffold and fix emoji width occupancy
+
+What was verified already:
+- The runnable emoji demo path is:
+  tamboui-toolkit/demos/emoji-demo
+- The repo currently requires JDK 25+ for build/demo flows in practice.
+- Known-good environment used:
+  export JAVA_HOME="$HOME/.local/share/mise/installs/java/temurin-25.0.2+10.0.LTS"
+  export PATH="$JAVA_HOME/bin:$PATH"
+- Known-good commands:
+  ./gradlew :tamboui-toolkit:demos:emoji-demo:installDist
+  tamboui-toolkit/demos/emoji-demo/build/install/emoji-demo/bin/emoji-demo
+- Live terminal verification already performed:
+  - typed `greenland` and observed 2 results including `🇬🇱 greenland`
+  - then cleared input and typed `family`
+
+Important caveats:
+- Older JBang/alias path was flaky during validation.
+- Plain shell Java resolution was broken until JAVA_HOME/PATH were set explicitly.
+- `.jbang/tambouiDemos.java` hit Gradle/bootstrap issues before switching to the direct Gradle-installed launcher path.
+- No screenshot or canvas snapshot was captured, only terminal interaction proof.
+
+State of repo at handoff time:
+- Branch created for fork handoff: haley/emoji-demo-handoff
+- Fork remote:
+  haley https://github.com/realhaley/tamboui.git
+- This commit was intentionally empty except for the commit message, to avoid mixing in unrelated untracked local artifacts.
+- At the time of handoff, repo had unrelated local files/artifacts not suitable for inclusion.
+
+If continuing from here, suggested next steps:
+1. Re-run emoji demo with JDK 25 and verify current behavior still matches the earlier proof.
+2. If stronger proof is needed, record asciinema/vhs or a deterministic terminal capture.
+3. If the goal is source cleanup, inspect whether the real fix/work should be split from `cc/render-thread` into a smaller focused branch.
+4. If using JBang wrappers, debug `.jbang/tambouiDemos.java` separately from the demo itself, because launcher reliability and demo correctness are different problems.
+
+How to read this note again:
+- git notes --ref=ai/note show 400aabe4
